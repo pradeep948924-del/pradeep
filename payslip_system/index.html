@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JJCET Login Portal | J.J College of Engineering and Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-navy: #1a237e;
+            --primary-navy-light: #283593;
+            --accent-orange: #ff5722;
+            --accent-orange-light: #ff7043;
+            --accent-red: #d32f2f;
+            --accent-red-light: #f44336;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-1: #121212;
+            --dark-2: #1e1e1e;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* New color variables for letters */
+            --green: #4CAF50;
+            --red: #F44336;
+            --yellow: #FFEB3B;
+            --blue: #2196F3;
+            --orange: #FF9800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-navy), var(--dark-1));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 87, 34, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(211, 47, 47, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-navy), var(--dark-1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .splash-content {
+            text-align: center;
+            animation: splashPulse 1.2s ease-in-out infinite alternate;
+        }
+
+        .splash-logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .splash-logo i {
+            font-size: 50px;
+            color: white;
+        }
+
+        .splash-text {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .letter {
+            display: inline-block;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .letter-j1 { color: var(--blue); }
+        .letter-j2 { color: var(--accent-orange); }
+        .letter-c { color: var(--green); }
+        .letter-e { color: var(--yellow); }
+        .letter-t { color: var(--red); }
+
+        .splash-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        @keyframes splashPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* JJCET Logo Background with Multi-Color Gradient */
+        .jjcet-logo-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: -1;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .logo-text {
+            font-size: 40vw;
+            font-weight: 900;
+            letter-spacing: 2vw;
+            text-align: center;
+            user-select: none;
+            animation: logoFloat 20s ease-in-out infinite, colorShift 15s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
+            background: linear-gradient(135deg, 
+                var(--primary-navy) 0%, 
+                var(--accent-orange) 25%, 
+                var(--white) 50%, 
+                var(--accent-red) 75%, 
+                var(--primary-navy-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            filter: brightness(0.7) contrast(1.2);
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-10px) rotate(0.5deg) scale(1.02); }
+            50% { transform: translateY(0px) rotate(0deg) scale(1); }
+            75% { transform: translateY(10px) rotate(-0.5deg) scale(0.98); }
+        }
+
+        @keyframes colorShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .grid-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(24px);
+            border-radius: 24px;
+            padding: 60px 50px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            color: white;
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 35px 60px -12px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(255, 87, 34, 0.3);
+            animation: logoPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .institution-name {
+            text-align: left;
+        }
+
+        .institution-name h2 {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.2;
+            display: flex;
+            gap: 1px;
+        }
+
+        .institution-name p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--white), var(--light-gray));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .login-options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .login-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 20px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .btn-content {
+            text-align: left;
+            flex: 1;
+        }
+
+        .btn-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .btn-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        .btn-arrow {
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .login-btn:hover .btn-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .admin-btn .btn-icon {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-red-light));
+        }
+
+        .teacher-btn .btn-icon {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
+        }
+
+        .student-btn .btn-icon {
+            background: linear-gradient(135deg, var(--primary-navy), var(--primary-navy-light));
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 32px 0;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .divider::before {
+            margin-right: 16px;
+        }
+
+        .divider::after {
+            margin-left: 16px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .security-notice {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 16px;
+        }
+
+        .security-notice i {
+            color: var(--accent-orange);
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Micro-interactions */
+        .login-btn:nth-child(1) { animation-delay: 1.2s; }
+        .login-btn:nth-child(2) { animation-delay: 1.3s; }
+        .login-btn:nth-child(3) { animation-delay: 1.4s; }
+
+        /* Responsive Design */
+        @media (max-width: 520px) {
+            .container {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .institution-name {
+                text-align: center;
+            }
+            
+            .login-btn {
+                padding: 18px 20px;
+            }
+            
+            .logo-text {
+                font-size: 30vw;
+            }
+            
+            .splash-logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .splash-logo i {
+                font-size: 40px;
+            }
+            
+            .splash-text {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 32px 24px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .btn-content {
+                min-width: 0;
+            }
+            
+            .logo-text {
+                font-size: 25vw;
+            }
+            
+            .splash-text {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="splash-text">
+                <span class="letter letter-j1">J</span>
+                <span class="letter letter-j2">J</span>
+                <span class="letter letter-c">C</span>
+                <span class="letter letter-e">E</span>
+                <span class="letter letter-t">T</span>
+            </div>
+            <div class="splash-subtitle">J.J College of Engineering and Technology</div>
+        </div>
+    </div>
+
+    <!-- JJCET Logo Background with Multi-Color Gradient -->
+    <div class="jjcet-logo-bg">
+        <div class="logo-text">JJCET</div>
+    </div>
+    
+    <div class="grid-background"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="institution-name">
+                    <h2>
+                        <span class="letter letter-j1">J</span>
+                        <span class="letter letter-j2">J</span>
+                        <span class="letter letter-c">C</span>
+                        <span class="letter letter-e">E</span>
+                        <span class="letter letter-t">T</span>
+                    </h2>
+                    <p>J.J College of Engineering and Technology</p>
+                </div>
+            </div>
+            
+            <h1>Login Portal</h1>
+            <p class="subtitle">Select your role to access institutional services</p>
+        </div>
+        
+        <div class="login-options">
+            <a href="login.php" class="login-btn admin-btn">
+                <div class="btn-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="btn-content">
+                    <div class="btn-title">Administrator Access</div>
+                    <div class="btn-desc">System management & controls</div>
+                </div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="login2.php" class="login-btn teacher-btn">
+                <div class="btn-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="btn-content">
+                    <div class="btn-title">Faculty Portal</div>
+                    <div class="btn-desc">Course management & resources</div>
+                </div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+            
+            <a href="student_login.html" class="login-btn student-btn">
+                <div class="btn-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="btn-content">
+                    <div class="btn-title">Student Portal</div>
+                    <div class="btn-desc">Academic dashboard & services</div>
+                </div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <div class="security-notice">
+                <i class=""></i>
+                <span> Login Portal | Authorized Access Only</span>
+            </div>
+            <div class="copyright">
+                &copy; 2025 JJCET - J.J College of Engineering and Technology. All Rights Reserved.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced micro-interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide splash screen after 1 second
+            setTimeout(function() {
+                const splashScreen = document.getElementById('splash-screen');
+                splashScreen.style.opacity = '0';
+                splashScreen.style.visibility = 'hidden';
+            }, 1000);
+
+            const buttons = document.querySelectorAll('.login-btn');
+            
+            buttons.forEach(button => {
+                // Add click feedback
+                button.addEventListener('click', function(e) {
+                    if (!this.href) {
+                        e.preventDefault();
+                    }
+                    
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.3);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                        pointer-events: none;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                const buttons = document.querySelectorAll('.login-btn');
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const currentFocus = document.activeElement;
+                    let currentIndex = Array.from(buttons).indexOf(currentFocus);
+                    
+                    if (e.key === 'ArrowDown') {
+                        currentIndex = (currentIndex + 1) % buttons.length;
+                    } else {
+                        currentIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+                    }
+                    
+                    buttons[currentIndex].focus();
+                }
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
